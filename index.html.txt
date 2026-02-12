@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пассажирские перевозки | Трансфер по городам</title>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ========== ШАПКА ========== */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .phone-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .phone-header i {
+            color: #ffd700;
+            margin-right: 5px;
+        }
+
+        /* ========== ГЛАВНЫЙ ЭКРАН ========== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: #ffed4a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        /* ========== ФОРМА БРОНИРОВАНИЯ ========== */
+        .booking-form {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: -3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .booking-form .btn {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        /* ========== УСЛУГИ ========== */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        /* ========== ТРАНСПОРТ ========== */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fleet-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .fleet-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .fleet-info {
+            padding: 1.5rem;
+        }
+
+        .fleet-info h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .fleet-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2a5298;
+            margin: 1rem 0;
+        }
+
+        /* ========== ОТЗЫВЫ ========== */
+        .testimonials {
+            background: #f1f4f8;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: #e0e7f0;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .author-info h4 {
+            color: #1e3c72;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== ПОДВАЛ ========== */
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 2px;
+            background: #ffd700;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ffd700;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+
+        /* ========== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ ========== */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .btn {
+                display: block;
+                margin: 1rem 0;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .booking-form {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container">
+            <div class="logo">ПЕРЕВОЗКИ<span>24</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#fleet">Автопарк</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="phone-header">
+                <i class="fas fa-phone-alt"></i> 8 (800) 123-45-67
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Пассажирские перевозки по всей России</h1>
+            <p>Комфортабельные автобусы, микроавтобусы и легковые автомобили. Работаем 24/7 без выходных.</p>
+            <div>
+                <a href="#booking" class="btn">Забронировать</a>
+                <a href="#fleet" class="btn btn-outline">Наш автопарк</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА БРОНИРОВАНИЯ -->
+    <div class="container" id="booking">
+        <div class="booking-form">
+            <h2 style="color: #1e3c72; text-align: center;">Быстрое бронирование</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Откуда</label>
+                    <input type="text" placeholder="Город отправления">
+                </div>
+                <div class="form-group">
+                    <label>Куда</label>
+                    <input type="text" placeholder="Город прибытия">
+                </div>
+                <div class="form-group">
+                    <label>Дата</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="time">
+                </div>
+                <div class="form-group">
+                    <label>Пассажиры</label>
+                    <select>
+                        <option>1 пассажир</option>
+                        <option>2 пассажира</option>
+                        <option>3 пассажира</option>
+                        <option>4+ пассажиров</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn">Найти транспорт</button>
+        </div>
+    </div>
+
+    <!-- УСЛУГИ -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Междугородние перевозки</h3>
+                    <p>Комфортабельные автобусы для дальних поездок. Кондиционер, Wi-Fi, удобные кресла.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-taxi"></i>
+                    <h3>Трансфер до аэропорта</h3>
+                    <p>Встреча в аэропорту, помощь с багажом, отслеживание рейса. Фиксированные цены.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Корпоративные перевозки</h3>
+                    <p>Доставка сотрудников, развозка по офисам, аренда автобусов для мероприятий.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-suitcase"></i>
+                    <h3>Экскурсионные туры</h3>
+                    <p>Индивидуальные и групповые экскурсии. Гид, разработанные маршруты.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АВТОПАРК -->
+    <section id="fleet" class="section" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Наш автопарк</h2>
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Микроавтобус">
+                    <div class="fleet-info">
+                        <h3>Mercedes Sprinter</h3>
+                        <p>8-16 мест. Кожаный салон, климат-контроль, TV, холодильник.</p>
+                        <div class="fleet-price">от 2500 ₽/час</div>
+                        <a href="#booking" style="color: #2a5298; text-decoration: none; font-weight: 600;">Заказать →</a>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1580136579312-94651dfd596d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Автобус">
+                    <div class="fleet-info">
+                        <h3>Hundai Aero</h3>
+                        <p>25-35 мест. Идеально для групповых поездок, большой багажный отсек.</p>
+                        <div class="fleet-price">от 4000 ₽/час</div>
+                        <a href="#booking" style="color: #2a5298; text-decoration: none; font-weight: 600;">Заказать →</a>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Минивэн">
+                    <div class="fleet-info">
+                        <h3>Toyota Alphard</h3>
+                        <p>6-7 мест. VIP класс, бизнес-трансферы, премиум сервис.</p>
+                        <div class="fleet-price">от 3500 ₽/час</div>
+                        <a href="#booking" style="color: #2a5298; text-decoration: none; font-weight: 600;">Заказать →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>Отличная компания! Заказывали автобус для корпоратива. Всё вовремя, автобус чистый, водитель профессиональный. Рекомендую!</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Фото">
+                        <div class="author-info">
+                            <h4>Анна Петрова</h4>
+                            <p>ООО "СтройИнвест"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>Часто беру трансфер в аэропорт. Всегда вовремя, машина чистая, цена фиксированная без сюрпризов. Удобное приложение.</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Фото">
+                        <div class="author-info">
+                            <h4>Дмитрий Соколов</h4>
+                            <p>Частый клиент</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>Организовывали экскурсию для школьников. Очень ответственный подход, детские кресла предоставили, водитель аккуратный.</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Фото">
+                        <div class="author-info">
+                            <h4>Елена Иванова</h4>
+                            <p>Школа №127</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div>
+                    <h3 style="color: #1e3c72; margin-bottom: 1.5rem;">Свяжитесь с нами</h3>
+                    <p style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: #2a5298; width: 25px;"></i> г. Москва, ул. Транспортная, д. 15</p>
+                    <p style="margin-bottom: 1rem;"><i class="fas fa-phone" style="color: #2a5298; width: 25px;"></i> 8 (800) 123-45-67 (круглосуточно)</p>
+                    <p style="margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: #2a5298; width: 25px;"></i> info@perevozki24.ru</p>
+                    <p style="margin-bottom: 1rem;"><i class="fas fa-clock" style="color: #2a5298; width: 25px;"></i> Ежедневно с 8:00 до 23:00</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="#" style="color: #1e3c72; font-size: 1.5rem; margin-right: 1rem;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: #1e3c72; font-size: 1.5rem; margin-right: 1rem;"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="color: #1e3c72; font-size: 1.5rem;"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.34969411318!2d37.615833315918!3d55.752023999985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a50b3b3b3b3%3A0x3b3b3b3b3b3b3b3b!2z0JzQvtGB0LrQstCwLCDQoNC-0YHRgdC40Y8!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" 
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 10px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ПЕРЕВОЗКИ24</h3>
+                    <p style="color: #ddd; margin-top: 1rem;">Надежные пассажирские перевозки с 2010 года. Более 50 единиц транспорта в автопарке.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#fleet">Автопарк</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Услуги</h3>
+                    <ul>
+                        <li><a href="#">Междугородние перевозки</a></li>
+                        <li><a href="#">Трансфер в аэропорт</a></li>
+                        <li><a href="#">Корпоративные заказы</a></li>
+                        <li><a href="#">Экскурсии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> 8 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@perevozki24.ru</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Перевозки24. Все права защищены. Сайт создан для GitHub Pages.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
